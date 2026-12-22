@@ -18,9 +18,6 @@ import os
 import warnings
 
 import astropy.units as u
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from astropy.coordinates import SkyCoord
 from astropy.io import fits
@@ -178,6 +175,9 @@ def write_map(path, name, flux, unc, wcs, rest, z):
 
 
 def draw(path, maps, ratios, centre, apertures, radius):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
     panels = [(n, np.where(m[0] > 3 * m[1], np.log10(np.abs(m[0])), np.nan), m[2],
                "log flux (W m$^{-2}$ spaxel$^{-1}$)", "magma") for n, m in maps.items()]
     panels += [(f"{a}/{b}", ratio_map(maps[a], maps[b]), maps[b][2], "log ratio", "viridis") for a, b in ratios]

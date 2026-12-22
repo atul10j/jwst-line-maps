@@ -7,20 +7,20 @@ emission line. It writes a FITS map of the flux and its uncertainty for each lin
 fluxes in circular apertures. The table also gives the range of every line ratio when the aperture is moved by a small
 distance, which shows how much a ratio depends on the exact position.
 
-![Maps made from synthetic cubes](example.png)
+![Maps made from synthetic cubes](https://raw.githubusercontent.com/atul10j/jwst-line-maps/main/example.png)
 
 ## Install
 
 Python 3.9 or later:
 
 ```
-pip install -r requirements.txt
+pip install jwst-line-maps
 ```
 
 ## Use
 
 ```
-python line_maps.py ch3-short_s3d.fits ch3-medium_s3d.fits ch3-long_s3d.fits --z 0.005 \
+jwst-line-maps ch3-short_s3d.fits ch3-medium_s3d.fits ch3-long_s3d.fits --z 0.005 \
     --line NeII --line NeV --line NeIII --ratio NeIII/NeII --ratio NeV/NeII \
     --centre "10h00m00.0s +02d00m00s" --aperture Nucleus:0,0 --aperture Knot:0.1,-1.3 --radius 0.3 --out maps
 ```
@@ -35,7 +35,7 @@ import line_maps as lm
 flux, error = lm.line_flux(wave, flux_jy, error_jy, rest=12.8136, z=0.005)      # W m^-2
 ```
 
-`python example.py` makes the figure above from synthetic cubes.
+In a copy of this repository, `python example.py` makes the figure above from synthetic cubes.
 
 ## Notes
 
@@ -49,10 +49,16 @@ flux, error = lm.line_flux(wave, flux_jy, error_jy, rest=12.8136, z=0.005)      
 ## Tests
 
 ```
-pip install pytest
+git clone https://github.com/atul10j/jwst-line-maps.git
+cd jwst-line-maps
+pip install -e ".[test]"
 pytest
 ```
 
 ## Author
 
 Atul Kumar Singh
+
+## License
+
+MIT, see `LICENSE`.
